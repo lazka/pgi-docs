@@ -643,15 +643,15 @@ until the newly created object is released by JSC.</p>
 invoked with <cite>user_data</cite> as parameter when the %ArrayBuffer object is
 released. This is intended to be used for freeing resources related to
 the memory region which contains the data:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>GMappedFile *f = g_mapped_file_new (file_path, TRUE, NULL);
-JSCValue *value = jsc_value_new_array_buffer (context,
-    g_mapped_file_get_contents (f), g_mapped_file_get_length (f),
-    (GDestroyNotify) g_mapped_file_unref, f);
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">GMappedFile</span><span class="w"> </span><span class="o">*</span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">g_mapped_file_new</span><span class="w"> </span><span class="p">(</span><span class="n">file_path</span><span class="p">,</span><span class="w"> </span><span class="n">TRUE</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">);</span>
+<span class="n">JSCValue</span><span class="w"> </span><span class="o">*</span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">jsc_value_new_array_buffer</span><span class="w"> </span><span class="p">(</span><span class="n">context</span><span class="p">,</span>
+<span class="w">    </span><span class="n">g_mapped_file_get_contents</span><span class="w"> </span><span class="p">(</span><span class="n">f</span><span class="p">),</span><span class="w"> </span><span class="n">g_mapped_file_get_length</span><span class="w"> </span><span class="p">(</span><span class="n">f</span><span class="p">),</span>
+<span class="w">    </span><span class="p">(</span><span class="n">GDestroyNotify</span><span class="p">)</span><span class="w"> </span><span class="n">g_mapped_file_unref</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">);</span>
 </pre></div>
 </div>
 <p>Note that the <cite>user_data</cite> can be the same value as <cite>data</cite>:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>void *bytes = g_malloc0 (100);
-JSCValue *value = jsc_value_new_array_buffer (context, bytes, 100, g_free, bytes);
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">bytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">g_malloc0</span><span class="w"> </span><span class="p">(</span><span class="mi">100</span><span class="p">);</span>
+<span class="n">JSCValue</span><span class="w"> </span><span class="o">*</span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">jsc_value_new_array_buffer</span><span class="w"> </span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">bytes</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="n">g_free</span><span class="p">,</span><span class="w"> </span><span class="n">bytes</span><span class="p">);</span>
 </pre></div>
 </div>
 <div class="versionadded">
@@ -698,7 +698,7 @@ pointers to a <a class="reference internal" href="#JavaScriptCore.Value" title="
 <dd class="field-odd"><p><a class="reference internal" href="#JavaScriptCore.Value" title="JavaScriptCore.Value"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JavaScriptCore.Value</span></code></a></p>
 </dd>
 </dl>
-<p>Create a new <a class="reference internal" href="#JavaScriptCore.Value" title="JavaScriptCore.Value"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JavaScriptCore.Value</span></code></a> referencing an array of strings with the items from <cite>strv</cite>. If <cite>array</cite>
+<p>Create a new <a class="reference internal" href="#JavaScriptCore.Value" title="JavaScriptCore.Value"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JavaScriptCore.Value</span></code></a> referencing an array of strings with the items from <cite>strv</cite>. If <cite>strv</cite>
 is <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a> or empty a new empty array will be created.</p>
 </dd></dl>
 
@@ -756,7 +756,7 @@ is <a class="reference external" href="https://docs.python.org/3/builtins/consta
 <li><p><strong>callback</strong> (<a class="reference external" href="../../GObject-2.0/callbacks.html#GObject.Callback" title="(in GObject 2.0 v2.0)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GObject.Callback</span></code></a>) – a <a class="reference external" href="../../GObject-2.0/callbacks.html#GObject.Callback" title="(in GObject 2.0 v2.0)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GObject.Callback</span></code></a>.</p></li>
 <li><p><strong>user_data</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">object</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – user data to pass to <cite>callback</cite>.</p></li>
 <li><p><strong>return_type</strong> (<a class="reference external" href="../../GObject-2.0/classes/GType.html#GObject.GType" title="(in GObject 2.0 v2.0)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GObject.GType</span></code></a>) – the <a class="reference external" href="../../GObject-2.0/classes/GType.html#GObject.GType" title="(in GObject 2.0 v2.0)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GObject.GType</span></code></a> of the function return value, or <a class="reference external" href="../../GObject-2.0/constants.html#GObject.TYPE_NONE" title="(in GObject 2.0 v2.0)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GObject.TYPE_NONE</span></code></a> if the function is void.</p></li>
-<li><p><strong>parameter_types</strong> ([<a class="reference external" href="../../GObject-2.0/classes/GType.html#GObject.GType" title="(in GObject 2.0 v2.0)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GObject.GType</span></code></a>] or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – a list of <a class="reference external" href="../../GObject-2.0/classes/GType.html#GObject.GType" title="(in GObject 2.0 v2.0)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GObject.GType</span></code></a> s, one for each parameter, or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></p></li>
+<li><p><strong>parameter_types</strong> ([<a class="reference external" href="../../GObject-2.0/classes/GType.html#GObject.GType" title="(in GObject 2.0 v2.0)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GObject.GType</span></code></a>] or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – a list of <a class="reference external" href="../../GObject-2.0/classes/GType.html#GObject.GType" title="(in GObject 2.0 v2.0)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GObject.GType</span></code></a> values, one for each parameter, or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -798,7 +798,7 @@ with <a class="reference internal" href="#JavaScriptCore.Value.new_object" title
 </dl>
 <p>Create a function in <cite>context</cite>. If <cite>name</cite> is <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a> an anonymous function will be created.
 When the function is called by JavaScript or <a class="reference internal" href="#JavaScriptCore.Value.function_call" title="JavaScriptCore.Value.function_call"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JavaScriptCore.Value.function_call</span></code></a>(), <cite>callback</cite> is called
-receiving an <a class="reference external" href="../../GLib-2.0/classes/PtrArray.html#GLib.PtrArray" title="(in GLib 2.0 v2.0)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GLib.PtrArray</span></code></a> of <a class="reference internal" href="#JavaScriptCore.Value" title="JavaScriptCore.Value"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JavaScriptCore.Value</span></code></a> s with the arguments and then <cite>user_data</cite> as last parameter.
+receiving a <a class="reference external" href="../../GLib-2.0/classes/PtrArray.html#GLib.PtrArray" title="(in GLib 2.0 v2.0)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GLib.PtrArray</span></code></a> of <a class="reference internal" href="#JavaScriptCore.Value" title="JavaScriptCore.Value"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JavaScriptCore.Value</span></code></a> objects with the arguments and then <cite>user_data</cite> as last parameter.
 When the function is cleared in <cite>context</cite>, <cite>destroy_notify</cite> is called with <cite>user_data</cite> as parameter.</p>
 <p>Note that the value returned by <cite>callback</cite> must be fully transferred. In case of boxed types, you could use
 <a class="reference external" href="../../GObject-2.0/constants.html#GObject.TYPE_POINTER" title="(in GObject 2.0 v2.0)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GObject.TYPE_POINTER</span></code></a> instead of the actual boxed <a class="reference external" href="../../GObject-2.0/classes/GType.html#GObject.GType" title="(in GObject 2.0 v2.0)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GObject.GType</span></code></a> to ensure that the instance owned by <a class="reference internal" href="Class.html#JavaScriptCore.Class" title="JavaScriptCore.Class"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JavaScriptCore.Class</span></code></a> is used.
@@ -820,7 +820,7 @@ with <a class="reference internal" href="#JavaScriptCore.Value.new_object" title
 <dd class="field-odd"><p><a class="reference internal" href="#JavaScriptCore.Value" title="JavaScriptCore.Value"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JavaScriptCore.Value</span></code></a></p>
 </dd>
 </dl>
-<p>Create a new <a class="reference internal" href="#JavaScriptCore.Value" title="JavaScriptCore.Value"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JavaScriptCore.Value</span></code></a> referencing null in <cite>context</cite>.</p>
+<p>Create a new <a class="reference internal" href="#JavaScriptCore.Value" title="JavaScriptCore.Value"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JavaScriptCore.Value</span></code></a> referencing <code class="docutils literal notranslate"><span class="pre">null</span></code> in <cite>context</cite>.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -885,7 +885,7 @@ When <cite>instance</cite> is provided, <cite>jsc_class</cite> must be provided 
 </dd>
 </dl>
 <p>Creates a new Promise. <cite>executor</cite> will be invoked during promise initialization
-and it receives the <cite>resolve</cite> and <cite>reject</cite> objects than can be called to resolve
+and it receives the <cite>resolve</cite> and <cite>reject</cite> objects that can be called to resolve
 or reject the promise. It is called like a JavaScript function, so exceptions raised
 during the executor invocation will not be propagated to the context, but
 handled by the promise causing a rejection.</p>
@@ -978,7 +978,7 @@ the elements, which will be initialized to zero.</p>
 <dd class="field-odd"><p><a class="reference internal" href="#JavaScriptCore.Value" title="JavaScriptCore.Value"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JavaScriptCore.Value</span></code></a></p>
 </dd>
 </dl>
-<p>Create a new <a class="reference internal" href="#JavaScriptCore.Value" title="JavaScriptCore.Value"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JavaScriptCore.Value</span></code></a> referencing undefined in <cite>context</cite>.</p>
+<p>Create a new <a class="reference internal" href="#JavaScriptCore.Value" title="JavaScriptCore.Value"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JavaScriptCore.Value</span></code></a> referencing <code class="docutils literal notranslate"><span class="pre">undefined</span></code> in <cite>context</cite>.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1034,7 +1034,7 @@ an %ArrayBuffer.</p>
 <span class="sig-name descname"><span class="pre">constructor_call</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parameters</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#JavaScriptCore.Value.constructor_call" title="Link to this definition">¶</a></dt>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>parameters</strong> ([<a class="reference internal" href="#JavaScriptCore.Value" title="JavaScriptCore.Value"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JavaScriptCore.Value</span></code></a>] or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – the <a class="reference internal" href="#JavaScriptCore.Value" title="JavaScriptCore.Value"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JavaScriptCore.Value</span></code></a> s to pass as parameters to the constructor, or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></p>
+<dd class="field-odd"><p><strong>parameters</strong> ([<a class="reference internal" href="#JavaScriptCore.Value" title="JavaScriptCore.Value"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JavaScriptCore.Value</span></code></a>] or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – the <a class="reference internal" href="#JavaScriptCore.Value" title="JavaScriptCore.Value"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JavaScriptCore.Value</span></code></a> objects to pass as parameters to the constructor, or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>a <a class="reference internal" href="#JavaScriptCore.Value" title="JavaScriptCore.Value"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JavaScriptCore.Value</span></code></a> referencing the newly created object instance.</p>
@@ -1043,7 +1043,7 @@ an %ArrayBuffer.</p>
 <dd class="field-odd"><p><a class="reference internal" href="#JavaScriptCore.Value" title="JavaScriptCore.Value"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JavaScriptCore.Value</span></code></a></p>
 </dd>
 </dl>
-<p>Invoke new with constructor referenced by <cite>self</cite>. If <cite>n_parameters</cite>
+<p>Invoke <code class="docutils literal notranslate"><span class="pre">new</span></code> with constructor referenced by <cite>self</cite>. If <cite>n_parameters</cite>
 is 0 no parameters will be passed to the constructor.</p>
 </dd></dl>
 
@@ -1052,7 +1052,7 @@ is 0 no parameters will be passed to the constructor.</p>
 <span class="sig-name descname"><span class="pre">function_call</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parameters</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#JavaScriptCore.Value.function_call" title="Link to this definition">¶</a></dt>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>parameters</strong> ([<a class="reference internal" href="#JavaScriptCore.Value" title="JavaScriptCore.Value"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JavaScriptCore.Value</span></code></a>] or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – the <a class="reference internal" href="#JavaScriptCore.Value" title="JavaScriptCore.Value"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JavaScriptCore.Value</span></code></a> s to pass as parameters to the function, or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></p>
+<dd class="field-odd"><p><strong>parameters</strong> ([<a class="reference internal" href="#JavaScriptCore.Value" title="JavaScriptCore.Value"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JavaScriptCore.Value</span></code></a>] or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – the <a class="reference internal" href="#JavaScriptCore.Value" title="JavaScriptCore.Value"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JavaScriptCore.Value</span></code></a> objects to pass as parameters to the function, or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>a <a class="reference internal" href="#JavaScriptCore.Value" title="JavaScriptCore.Value"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JavaScriptCore.Value</span></code></a> with the return value of the function.</p>
@@ -1064,7 +1064,7 @@ is 0 no parameters will be passed to the constructor.</p>
 <p>Call function referenced by <cite>self</cite>, passing the given <cite>parameters</cite>. If <cite>n_parameters</cite>
 is 0 no parameters will be passed to the function.</p>
 <p>This function always returns a <a class="reference internal" href="#JavaScriptCore.Value" title="JavaScriptCore.Value"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JavaScriptCore.Value</span></code></a>, in case of void functions a <a class="reference internal" href="#JavaScriptCore.Value" title="JavaScriptCore.Value"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JavaScriptCore.Value</span></code></a> referencing
-undefined is returned</p>
+<code class="docutils literal notranslate"><span class="pre">undefined</span></code> is returned</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1159,13 +1159,13 @@ undefined is returned</p>
 <span class="sig-name descname"><span class="pre">is_null</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#JavaScriptCore.Value.is_null" title="Link to this definition">¶</a></dt>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>whether the value is null.</p>
+<dd class="field-odd"><p>whether the value is <code class="docutils literal notranslate"><span class="pre">null</span></code>.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bool</span></code></a></p>
 </dd>
 </dl>
-<p>Get whether the value referenced by <cite>self</cite> is null.</p>
+<p>Get whether the value referenced by <cite>self</cite> is <code class="docutils literal notranslate"><span class="pre">null</span></code>.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1238,7 +1238,7 @@ undefined is returned</p>
 <dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bool</span></code></a></p>
 </dd>
 </dl>
-<p>Get whether the value referenced by <cite>self</cite> is undefined.</p>
+<p>Get whether the value referenced by <cite>self</cite> is <code class="docutils literal notranslate"><span class="pre">undefined</span></code>.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1293,7 +1293,7 @@ starting at the indicated offset.</p>
 <p>Define or modify a property with <cite>property_name</cite> in object referenced by <cite>self</cite>. When the
 property value is read or set, <cite>getter</cite> and <cite>setter</cite> callbacks will be called.
 When the property is cleared in the <a class="reference internal" href="Class.html#JavaScriptCore.Class" title="JavaScriptCore.Class"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JavaScriptCore.Class</span></code></a> context, <cite>destroy_notify</cite> is called with
-<cite>user_data</cite> as parameter. This is equivalent to JavaScript Object.defineProperty()
+<cite>user_data</cite> as parameter. This is equivalent to JavaScript <code class="docutils literal notranslate"><span class="pre">Object.defineProperty()</span></code>
 when used with an accessor descriptor.</p>
 <p>Note that the value returned by <cite>getter</cite> must be fully transferred. In case of boxed types, you could use
 <a class="reference external" href="../../GObject-2.0/constants.html#GObject.TYPE_POINTER" title="(in GObject 2.0 v2.0)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GObject.TYPE_POINTER</span></code></a> instead of the actual boxed <a class="reference external" href="../../GObject-2.0/classes/GType.html#GObject.GType" title="(in GObject 2.0 v2.0)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GObject.GType</span></code></a> to ensure that the instance owned by <a class="reference internal" href="Class.html#JavaScriptCore.Class" title="JavaScriptCore.Class"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JavaScriptCore.Class</span></code></a> is used.
@@ -1316,7 +1316,7 @@ first parameter. Use <a class="reference internal" href="Class.html#JavaScriptCo
 </dd>
 </dl>
 <p>Define or modify a property with <cite>property_name</cite> in object referenced by <cite>self</cite>. This is equivalent to
-JavaScript Object.defineProperty() when used with a data descriptor.</p>
+JavaScript <code class="docutils literal notranslate"><span class="pre">Object.defineProperty()</span></code> when used with a data descriptor.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1411,7 +1411,7 @@ flag will be collected.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">str</span></code></a>) – the method name</p></li>
-<li><p><strong>parameters</strong> ([<a class="reference internal" href="#JavaScriptCore.Value" title="JavaScriptCore.Value"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JavaScriptCore.Value</span></code></a>] or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – the <a class="reference internal" href="#JavaScriptCore.Value" title="JavaScriptCore.Value"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JavaScriptCore.Value</span></code></a> s to pass as parameters to the method, or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></p></li>
+<li><p><strong>parameters</strong> ([<a class="reference internal" href="#JavaScriptCore.Value" title="JavaScriptCore.Value"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JavaScriptCore.Value</span></code></a>] or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – the <a class="reference internal" href="#JavaScriptCore.Value" title="JavaScriptCore.Value"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JavaScriptCore.Value</span></code></a> objects to pass as parameters to the method, or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1427,7 +1427,7 @@ The object instance will be handled automatically even when the method is a cust
 registered with <a class="reference internal" href="Class.html#JavaScriptCore.Class.add_method" title="JavaScriptCore.Class.add_method"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JavaScriptCore.Class.add_method</span></code></a>(), so it should never be passed explicitly as parameter
 of this function.</p>
 <p>This function always returns a <a class="reference internal" href="#JavaScriptCore.Value" title="JavaScriptCore.Value"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JavaScriptCore.Value</span></code></a>, in case of void methods a <a class="reference internal" href="#JavaScriptCore.Value" title="JavaScriptCore.Value"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JavaScriptCore.Value</span></code></a> referencing
-undefined is returned.</p>
+<code class="docutils literal notranslate"><span class="pre">undefined</span></code> is returned.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1605,8 +1605,8 @@ to handle strings with null characters.</p>
 <p>Obtains a pointer to the memory region that holds the elements of the typed
 array; modifications done to them will be visible to JavaScript code. If
 <cite>length</cite> is not <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, the number of elements contained in the typed array
-are also stored in the pointed location.</p>
-<p>The returned pointer needs to be casted to the appropriate type (see
+is also stored in the pointed location.</p>
+<p>The returned pointer needs to be cast to the appropriate type (see
 <a class="reference internal" href="../enums.html#JavaScriptCore.TypedArrayType" title="JavaScriptCore.TypedArrayType"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JavaScriptCore.TypedArrayType</span></code></a>), and has the <code class="docutils literal notranslate"><span class="pre">offset</span></code> over the underlying array
 buffer data applied—that is, points to the first element of the typed
 array:</p>
@@ -1614,7 +1614,7 @@ array:</p>
 <span class="w">    </span><span class="n">g_error</span><span class="w"> </span><span class="p">(</span><span class="s">&quot;Only arrays of uint32_t are supported&quot;</span><span class="p">);</span>
 
 <span class="n">gsize</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="kt">uint32_t</span><span class="w"> </span><span class="o">*</span><span class="n">elements</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">jsc_value_typed_array_get_contents</span><span class="w"> </span><span class="p">(</span><span class="n">value</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">count</span><span class="p">);</span>
+<span class="kt">uint32_t</span><span class="w"> </span><span class="o">*</span><span class="n">elements</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">jsc_value_typed_array_get_data</span><span class="w"> </span><span class="p">(</span><span class="n">value</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">count</span><span class="p">);</span>
 <span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">gsize</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">count</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
 <span class="w">     </span><span class="n">g_print</span><span class="w"> </span><span class="p">(</span><span class="s">&quot;index %zu, value %&quot;</span><span class="w"> </span><span class="n">PRIu32</span><span class="w"> </span><span class="s">&quot;</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">elements</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
 </pre></div>

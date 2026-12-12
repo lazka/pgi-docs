@@ -117,6 +117,8 @@
 <li><a class="reference internal" href="#WebKit.FaviconDatabase.get_favicon"><code class="docutils literal notranslate"><span class="pre">WebKit.FaviconDatabase.get_favicon()</span></code></a></li>
 <li><a class="reference internal" href="#WebKit.FaviconDatabase.get_favicon_finish"><code class="docutils literal notranslate"><span class="pre">WebKit.FaviconDatabase.get_favicon_finish()</span></code></a></li>
 <li><a class="reference internal" href="#WebKit.FaviconDatabase.get_favicon_uri"><code class="docutils literal notranslate"><span class="pre">WebKit.FaviconDatabase.get_favicon_uri()</span></code></a></li>
+<li><a class="reference internal" href="#WebKit.FaviconDatabase.get_page_icons"><code class="docutils literal notranslate"><span class="pre">WebKit.FaviconDatabase.get_page_icons()</span></code></a></li>
+<li><a class="reference internal" href="#WebKit.FaviconDatabase.get_page_icons_finish"><code class="docutils literal notranslate"><span class="pre">WebKit.FaviconDatabase.get_page_icons_finish()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -177,6 +179,8 @@
 <li><a class="reference internal" href="#WebKit.FaviconDatabase.get_favicon"><code class="docutils literal notranslate"><span class="pre">WebKit.FaviconDatabase.get_favicon()</span></code></a></li>
 <li><a class="reference internal" href="#WebKit.FaviconDatabase.get_favicon_finish"><code class="docutils literal notranslate"><span class="pre">WebKit.FaviconDatabase.get_favicon_finish()</span></code></a></li>
 <li><a class="reference internal" href="#WebKit.FaviconDatabase.get_favicon_uri"><code class="docutils literal notranslate"><span class="pre">WebKit.FaviconDatabase.get_favicon_uri()</span></code></a></li>
+<li><a class="reference internal" href="#WebKit.FaviconDatabase.get_page_icons"><code class="docutils literal notranslate"><span class="pre">WebKit.FaviconDatabase.get_page_icons()</span></code></a></li>
+<li><a class="reference internal" href="#WebKit.FaviconDatabase.get_page_icons_finish"><code class="docutils literal notranslate"><span class="pre">WebKit.FaviconDatabase.get_page_icons_finish()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -268,6 +272,12 @@
 <tr class="row-even"><td></td>
 <td><p><a class="reference internal" href="#WebKit.FaviconDatabase.get_favicon_uri" title="WebKit.FaviconDatabase.get_favicon_uri"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_favicon_uri</span></code></a> (page_uri)</p></td>
 </tr>
+<tr class="row-odd"><td></td>
+<td><p><a class="reference internal" href="#WebKit.FaviconDatabase.get_page_icons" title="WebKit.FaviconDatabase.get_page_icons"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_page_icons</span></code></a> (page_uri, cancellable, callback, *user_data)</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p><a class="reference internal" href="#WebKit.FaviconDatabase.get_page_icons_finish" title="WebKit.FaviconDatabase.get_page_icons_finish"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_page_icons_finish</span></code></a> (result)</p></td>
+</tr>
 </tbody>
 </table>
 </section>
@@ -302,7 +312,7 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p><a class="reference internal" href="#WebKit.FaviconDatabase.signals.favicon_changed" title="WebKit.FaviconDatabase.signals.favicon_changed"><code class="xref py py-func docutils literal notranslate"><span class="pre">favicon-changed</span></code></a></p></td>
-<td><p>This signal is emitted when the favicon URI of <cite>page_uri</cite> has been changed to <cite>favicon_uri</cite> in the database.</p></td>
+<td><p>This signal is emitted when the favicon URI of <cite>page_uri</cite> has been changed to <cite>favicon_uri</cite> in the database. <code class="docutils literal notranslate"><span class="pre">deprecated</span></code></p></td>
 </tr>
 </tbody>
 </table>
@@ -332,11 +342,11 @@
 </dd>
 </dl>
 <p>Provides access to the icons associated with web sites.</p>
-<p>WebKit will automatically look for available icons in &lt;link&gt;
+<p>WebKit will automatically look for available icons in <code class="docutils literal notranslate"><span class="pre">&lt;link&gt;</span></code>
 elements on opened pages as well as an existing favicon.ico and
 load the images found into a memory cache if possible. That cache
 is frozen to an on-disk database for persistence.</p>
-<p>If <a class="reference internal" href="Settings.html#WebKit.Settings" title="WebKit.Settings"><code class="xref py py-obj docutils literal notranslate"><span class="pre">WebKit.Settings</span></code></a> <code class="xref py py-data docutils literal notranslate"><span class="pre">:enable-private-browsing</span></code> is <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#True" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">True</span></code></a>, new icons
+<p>If [property`WebsiteDataManager`:py:data:<cite>:is-ephemeral&lt;WebKit.FaviconDatabase.props.is_ephemeral&gt;</cite>] is <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#True" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">True</span></code></a>, new icons
 won’t be added to the on-disk database and no existing icons will
 be deleted from it. Nevertheless, WebKit will still store them in
 the in-memory cache during the current execution.</p>
@@ -362,11 +372,17 @@ satisfied or <a class="reference external" href="https://docs.python.org/3/built
 </dl>
 <p>Asynchronously obtains a favicon image.</p>
 <p>Asynchronously obtains an image of the favicon for the
-given page URI. It returns the cached icon if it’s in the database
-asynchronously waiting for the icon to be read from the database.</p>
+given page URI. If the icon is already in the memory cache, its image data
+is not read from the database again. The result is always delivered
+asynchronously.</p>
 <p>This is an asynchronous method. When the operation is finished, callback will
 be invoked. You can then call <a class="reference internal" href="#WebKit.FaviconDatabase.get_favicon_finish" title="WebKit.FaviconDatabase.get_favicon_finish"><code class="xref py py-obj docutils literal notranslate"><span class="pre">WebKit.FaviconDatabase.get_favicon_finish</span></code></a>()
 to get the result of the operation.</p>
+<p>New applications should use [method`FaviconDatabase`.get_page_icons] and
+[method`FaviconDatabase`.get_page_icons_finish] instead.</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 2.54.</span></p>
+</div>
 </dd></dl>
 
 <dl class="py method">
@@ -387,6 +403,11 @@ to get the result of the operation.</p>
 </dd>
 </dl>
 <p>Finishes an operation started with <a class="reference internal" href="#WebKit.FaviconDatabase.get_favicon" title="WebKit.FaviconDatabase.get_favicon"><code class="xref py py-obj docutils literal notranslate"><span class="pre">WebKit.FaviconDatabase.get_favicon</span></code></a>().</p>
+<p>New applications should use [method`FaviconDatabase`.get_page_icons] and
+[method`FaviconDatabase`.get_page_icons_finish] instead.</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 2.54.</span></p>
+</div>
 </dd></dl>
 
 <dl class="py method">
@@ -405,6 +426,56 @@ database doesn’t have a favicon for <cite>page_uri</cite>.</p>
 </dd>
 </dl>
 <p>Obtains the URI of the favicon for the given <cite>page_uri</cite>.</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 2.54.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="WebKit.FaviconDatabase.get_page_icons">
+<span class="sig-name descname"><span class="pre">get_page_icons</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">page_uri</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cancellable</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">callback</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">user_data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#WebKit.FaviconDatabase.get_page_icons" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>page_uri</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">str</span></code></a>) – URI of the page to get icons for</p></li>
+<li><p><strong>cancellable</strong> (<a class="reference external" href="../../Gio-2.0/classes/Cancellable.html#Gio.Cancellable" title="(in Gio 2.0 v2.0)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Gio.Cancellable</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – A <a class="reference external" href="../../Gio-2.0/classes/Cancellable.html#Gio.Cancellable" title="(in Gio 2.0 v2.0)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Gio.Cancellable</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></p></li>
+<li><p><strong>callback</strong> (<a class="reference external" href="../../Gio-2.0/callbacks.html#Gio.AsyncReadyCallback" title="(in Gio 2.0 v2.0)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Gio.AsyncReadyCallback</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – A <a class="reference external" href="../../Gio-2.0/callbacks.html#Gio.AsyncReadyCallback" title="(in Gio 2.0 v2.0)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Gio.AsyncReadyCallback</span></code></a> to invoke when the request
+is satisfied or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a> to discard the result.</p></li>
+<li><p><strong>user_data</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">object</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Additional data to pass to <cite>callback</cite>.</p></li>
+</ul>
+</dd>
+</dl>
+<p>Obtains the set of icons for a page.</p>
+<p>Starts an asynchronous operation to obtain the set of icons cached in the database for a given
+page URI. Available icons will be read from the database and provided as a [struct`ImageList`]
+that can be retrieved using [id`webkit_favicon_database_get_page_icons_finish`] in the completion
+<cite>callback</cite>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 2.54.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="WebKit.FaviconDatabase.get_page_icons_finish">
+<span class="sig-name descname"><span class="pre">get_page_icons_finish</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">result</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#WebKit.FaviconDatabase.get_page_icons_finish" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>result</strong> (<a class="reference external" href="../../Gio-2.0/classes/AsyncResult.html#Gio.AsyncResult" title="(in Gio 2.0 v2.0)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Gio.AsyncResult</span></code></a>) – A <a class="reference external" href="../../Gio-2.0/classes/AsyncResult.html#Gio.AsyncResult" title="(in Gio 2.0 v2.0)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Gio.AsyncResult</span></code></a> obtained from the <a class="reference external" href="../../Gio-2.0/callbacks.html#Gio.AsyncReadyCallback" title="(in Gio 2.0 v2.0)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Gio.AsyncReadyCallback</span></code></a> passed to [id`webkit_favicon_database_get_page_icons`].</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="../../GLib-2.0/classes/Error.html#GLib.Error" title="(in GLib 2.0 v2.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">GLib.Error</span></code></a></p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>the set of icons for the page, or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a> in case of error.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="ImageList.html#WebKit.ImageList" title="WebKit.ImageList"><code class="xref py py-obj docutils literal notranslate"><span class="pre">WebKit.ImageList</span></code></a></p>
+</dd>
+</dl>
+<p>Finishes an operation started with [id`webkit_favicon_database_get_page_icons`].</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 2.54.</span></p>
+</div>
 </dd></dl>
 
 </dd></dl>
@@ -420,7 +491,7 @@ database doesn’t have a favicon for <cite>page_uri</cite>.</p>
 <dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">favicon-changed</span></code></p>
 </dd>
 <dt class="field-even">Flags<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="../../GObject-2.0/flags.html#GObject.SignalFlags.RUN_LAST" title="(in GObject 2.0 v2.0)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RUN_LAST</span></code></a></p>
+<dd class="field-even"><p><a class="reference external" href="../../GObject-2.0/flags.html#GObject.SignalFlags.RUN_LAST" title="(in GObject 2.0 v2.0)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RUN_LAST</span></code></a>, <a class="reference external" href="../../GObject-2.0/flags.html#GObject.SignalFlags.DEPRECATED" title="(in GObject 2.0 v2.0)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DEPRECATED</span></code></a></p>
 </dd>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -436,6 +507,9 @@ to this signal and call <a class="reference internal" href="#WebKit.FaviconDatab
 to get the favicon. If you are interested in the favicon of a
 <a class="reference internal" href="WebView.html#WebKit.WebView" title="WebKit.WebView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">WebKit.WebView</span></code></a> it’s easier to use the <a class="reference internal" href="WebView.html#WebKit.WebView" title="WebKit.WebView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">WebKit.WebView</span></code></a> <a class="reference internal" href="WebView.html#WebKit.WebView.props.favicon" title="WebKit.WebView.props.favicon"><code class="xref py py-data docutils literal notranslate"><span class="pre">:favicon</span></code></a>
 property. See <a class="reference internal" href="WebView.html#WebKit.WebView.get_favicon" title="WebKit.WebView.get_favicon"><code class="xref py py-obj docutils literal notranslate"><span class="pre">WebKit.WebView.get_favicon</span></code></a>() for more details.</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 2.54.</span></p>
+</div>
 </dd></dl>
 
 </section>

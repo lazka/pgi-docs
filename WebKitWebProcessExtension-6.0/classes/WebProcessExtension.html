@@ -333,7 +333,7 @@
 </dl>
 <p>Represents an extension of the web process.</p>
 <p><a class="reference internal" href="#WebKitWebProcessExtension.WebProcessExtension" title="WebKitWebProcessExtension.WebProcessExtension"><code class="xref py py-obj docutils literal notranslate"><span class="pre">WebKitWebProcessExtension.WebProcessExtension</span></code></a> is a loadable module for the web process. It allows you to execute code in the
-web process and being able to use the DOM API, to change any request or to inject custom
+web process and to use the DOM API, to change any request or to inject custom
 JavaScript code, for example.</p>
 <p>To create a <a class="reference internal" href="#WebKitWebProcessExtension.WebProcessExtension" title="WebKitWebProcessExtension.WebProcessExtension"><code class="xref py py-obj docutils literal notranslate"><span class="pre">WebKitWebProcessExtension.WebProcessExtension</span></code></a> you should write a module with an initialization function that could
 be either webkit_web_process_extension_initialize() with prototype <a class="reference internal" href="../callbacks.html#WebKitWebProcessExtension.WebProcessExtensionInitializeFunction" title="WebKitWebProcessExtension.WebProcessExtensionInitializeFunction"><code class="xref py py-obj docutils literal notranslate"><span class="pre">WebKitWebProcessExtension.WebProcessExtensionInitializeFunction</span></code></a> or
@@ -361,31 +361,32 @@ G_CALLBACK (web_page_created_callback),
 <p>The previous piece of code shows a trivial example of an extension that notifies when
 a <a class="reference internal" href="WebPage.html#WebKitWebProcessExtension.WebPage" title="WebKitWebProcessExtension.WebPage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">WebKitWebProcessExtension.WebPage</span></code></a> is created.</p>
 <p>WebKit has to know where it can find the created <a class="reference internal" href="#WebKitWebProcessExtension.WebProcessExtension" title="WebKitWebProcessExtension.WebProcessExtension"><code class="xref py py-obj docutils literal notranslate"><span class="pre">WebKitWebProcessExtension.WebProcessExtension</span></code></a>. To do so you
-should use the webkit_web_context_set_web_extensions_directory() function. The signal
-#WebKitWebContext::initialize-web-extensions is the recommended place to call it.</p>
+should use the webkit_web_context_set_web_process_extensions_directory() function. The signal
+#WebKitWebContext::initialize-web-process-extensions is the recommended place to call it.</p>
 <p>To provide the initialization data used by the webkit_web_process_extension_initialize_with_user_data()
-function, you have to call webkit_web_context_set_web_extensions_initialization_user_data() with
+function, you have to call webkit_web_context_set_web_process_extensions_initialization_user_data() with
 the desired data as parameter. You can see an example of this in the following piece of code:</p>
 <p>```c
-#define WEB_EXTENSIONS_DIRECTORY // …</p>
+#define WEB_PROCESS_EXTENSIONS_DIRECTORY // …</p>
 <p>static void
-initialize_web_extensions (WebKitWebContext *context,
+initialize_web_process_extensions (WebKitWebContext *context,
 <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">object</span></code></a>          user_data)
 {
-// Web Extensions get a different ID for each Web Process
+// Web process extensions get a different ID for each web process
 static guint32 unique_id = 0;</p>
-<p>webkit_web_context_set_web_extensions_directory (
-context, WEB_EXTENSIONS_DIRECTORY);
-webkit_web_context_set_web_extensions_initialization_user_data (
+<p>webkit_web_context_set_web_process_extensions_directory (
+context, WEB_PROCESS_EXTENSIONS_DIRECTORY);
+webkit_web_context_set_web_process_extensions_initialization_user_data (
 context, <a class="reference external" href="../../GLib-2.0/classes/Variant.html#GLib.Variant.new_uint32" title="(in GLib 2.0 v2.0)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GLib.Variant.new_uint32</span></code></a> (unique_id++));
 }</p>
 <p>int main (int argc, <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">str</span></code></a> **argv)
 {
 g_signal_connect (webkit_web_context_get_default (),
-“initialize-web-extensions”,
-G_CALLBACK (initialize_web_extensions),
+“initialize-web-process-extensions”,
+G_CALLBACK (initialize_web_process_extensions),
 <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>);</p>
-<p><a class="reference external" href="../../Gtk-4.0/classes/Widget.html#Gtk.Widget" title="(in Gtk 4.0 v4.0)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Gtk.Widget</span></code></a> *view = webkit_web_view_new ();</p>
+<p>// With the legacy libwpe backend, WPE also needs the “backend” property
+WebKitWebView *view = g_object_new (WEBKIT_TYPE_WEB_VIEW, <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>);</p>
 <p>// …
 }
 ```</p>
@@ -427,7 +428,7 @@ identifier doesn’t correspond to an existing web page.</p>
 </dd>
 </dl>
 <p>Send <cite>message</cite> to the #WebKitWebContext corresponding to <cite>self</cite>. If <cite>message</cite> is floating, it’s consumed.</p>
-<p>If you don’t expect any reply, or you simply want to ignore it, you can pass <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a> as <cite>calback</cite>.
+<p>If you don’t expect any reply, or you simply want to ignore it, you can pass <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a> as <cite>callback</cite>.
 When the operation is finished, <cite>callback</cite> will be called. You can then call
 <a class="reference internal" href="#WebKitWebProcessExtension.WebProcessExtension.send_message_to_context_finish" title="WebKitWebProcessExtension.WebProcessExtension.send_message_to_context_finish"><code class="xref py py-obj docutils literal notranslate"><span class="pre">WebKitWebProcessExtension.WebProcessExtension.send_message_to_context_finish</span></code></a>() to get the message reply.</p>
 <div class="versionadded">
@@ -506,7 +507,7 @@ the Web Process.</p>
 </dl>
 <p>This signal is emitted when a <a class="reference internal" href="UserMessage.html#WebKitWebProcessExtension.UserMessage" title="WebKitWebProcessExtension.UserMessage"><code class="xref py py-obj docutils literal notranslate"><span class="pre">WebKitWebProcessExtension.UserMessage</span></code></a> is received from the
 #WebKitWebContext corresponding to <cite>extension</cite>. Messages sent by #WebKitWebContext
-are always broadcasted to all web extensions and they can’t be
+are always broadcast to all web extensions and they can’t be
 replied to. Calling <a class="reference internal" href="UserMessage.html#WebKitWebProcessExtension.UserMessage.send_reply" title="WebKitWebProcessExtension.UserMessage.send_reply"><code class="xref py py-obj docutils literal notranslate"><span class="pre">WebKitWebProcessExtension.UserMessage.send_reply</span></code></a>() will do nothing.</p>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.40.</span></p>

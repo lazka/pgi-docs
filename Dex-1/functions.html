@@ -65,7 +65,7 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Callbacks" href="callbacks.html" />
-    <link rel="prev" title="Dex 1 (1.2.0)" href="index.html" /> 
+    <link rel="prev" title="Dex 1 (1.2.1)" href="index.html" /> 
 </head>
 
 <body class="wy-body-for-nav">
@@ -1387,6 +1387,8 @@ revents value when <cite>events</cite> is satisfied.</p>
 <p>Creates a new <a class="reference external" href="../GLib-2.0/classes/Source.html#GLib.Source" title="(in GLib 2.0 v2.0)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GLib.Source</span></code></a> that will fire when <cite>events</cite> is satisfied.</p>
 <p>This is primarily useful when integrating with legacy systems on a
 fiber.</p>
+<p>On non-Unix platforms, the future rejects with
+<a class="reference external" href="../Gio-2.0/enums.html#Gio.IOErrorEnum.NOT_SUPPORTED" title="(in Gio 2.0 v2.0)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Gio.IOErrorEnum.NOT_SUPPORTED</span></code></a>.</p>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 1.1.</span></p>
 </div>
@@ -3172,7 +3174,9 @@ the value or error returned from <cite>thread_func</cite> as a [class`Dex`.Futur
 </dl>
 <p>Spawns a new thread named <cite>thread_name</cite> running <cite>thread_func</cite> with
 <cite>user_data</cite> passed to it.</p>
-<p><cite>thread_func</cite> must return a [class`Dex`.Future].</p>
+<p><cite>thread_func</cite> must return a [class`Dex`.Future]. Callback data remains alive
+until that future completes, even if the returned thread future is dropped.
+Destruction is queued on the captured scheduler and may run after completion.</p>
 <p>If this function is called from a thread that is not running a
 [class`Dex`.Scheduler] then the default scheduler will be used
 to call <cite>user_data_destroy</cite>.</p>
